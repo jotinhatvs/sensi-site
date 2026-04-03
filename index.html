@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi PRO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#000;color:#fff}
+
+/* TÍTULO */
+h1{
+  text-align:center;
+  color:red;
+  text-shadow:0 0 15px red;
+}
+
+/* CARD */
+.card{
+  margin:20px;
+  padding:20px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid red;
+  box-shadow:0 0 25px red;
+}
+
+/* INPUT */
+input, select{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  background:#111;
+  color:#fff;
+  border:1px solid red;
+}
+
+/* BOTÃO */
+.btn{
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  border-radius:12px;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  background:#00c853;
+}
+
+/* RESULTADO */
+.result{
+  margin:20px;
+  padding:20px;
+  border-radius:20px;
+  background:#0a0a0a;
+  border:1px solid red;
+  box-shadow:0 0 20px red;
+}
+
+/* LINHA */
+hr{
+  margin:15px 0;
+  border-color:red;
+}
+
+/* BARRAS */
+.bar{
+  height:8px;
+  background:#111;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+.fill{
+  height:100%;
+  background:red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 SENSI PRO MAX</h1>
+
+<div class="card">
+
+<label>📱 Dispositivo</label>
+<input placeholder="Ex: iPhone 13 Pro">
+
+<label>🎯 Estilo</label>
+<select>
+<option>Subir capa</option>
+<option>Rushador</option>
+<option>Equilibrado</option>
+</select>
+
+<label>⚙️ FPS</label>
+<select>
+<option>Alto</option>
+<option>Médio</option>
+<option>Baixo</option>
+</select>
+
+<button class="btn" onclick="gerarPro()">
+GERAR SENSI PROFISSIONAL
+</button>
+
+</div>
+
+<div id="resultado"></div>
+
+<script>
+
+function gerarNumero(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarPro(){
+
+  const resultado = document.getElementById("resultado");
+
+  let etapas = [
+    "🔍 Analisando dispositivo PRO...",
+    "⚙️ Aplicando algoritmo avançado...",
+    "🎯 Testando precisão...",
+    "🧠 Ajustando recoil...",
+    "🚀 Finalizando sensi..."
+  ];
+
+  let progresso = 0;
+  let etapaIndex = 0;
+
+  let intervalo = setInterval(()=>{
+    progresso += 5;
+
+    if(progresso % 20 === 0 && etapaIndex < etapas.length){
+      resultado.innerHTML = `<div class="result">${etapas[etapaIndex]}</div>`;
+      etapaIndex++;
+    }
+
+    if(progresso >= 100){
+      clearInterval(intervalo);
+
+      let geral = gerarNumero(80,180);
+      let redDot = geral + gerarNumero(2,8);
+      let mira2x = geral - gerarNumero(5,10);
+      let mira4x = geral - gerarNumero(10,20);
+      let awm = geral - gerarNumero(15,25);
+
+      let dpi = gerarNumero(500,800);
+      let botao = gerarNumero(50,60);
+
+      let hs = gerarNumero(75,98);
+      let precisao = gerarNumero(70,95);
+      let estabilidade = gerarNumero(65,90);
+
+      resultado.innerHTML = `
+
+      <div class="result">
+
+      <p style="color:#00ff88;font-weight:bold;">
+      🚀 CONFIGURAÇÃO PROFISSIONAL GERADA
+      </p>
+
+      <hr>
+
+      <p>🎯 Geral: ${geral}</p>
+      <p>🔴 Red Dot: ${redDot}</p>
+      <p>🔎 2x: ${mira2x}</p>
+      <p>🔭 4x: ${mira4x}</p>
+      <p>🎯 AWM: ${awm}</p>
+
+      <hr>
+
+      <p>🖥️ DPI: ${dpi}</p>
+      <p>🔘 Botão: ${botao}%</p>
+
+      <hr>
+
+      <p>📊 Taxa de HS: ${hs}%</p>
+      <div class="bar"><div class="fill" style="width:${hs}%"></div></div>
+
+      <p>🎯 Precisão: ${precisao}%</p>
+      <div class="bar"><div class="fill" style="width:${precisao}%"></div></div>
+
+      <p>⚖️ Estabilidade: ${estabilidade}%</p>
+      <div class="bar"><div class="fill" style="width:${estabilidade}%"></div></div>
+
+      <hr>
+
+      <p style="color:#00ff88">🔥 MODO PRO ATIVO</p>
+
+      </div>
+
+      `;
+    }
+
+  },150);
+}
+
+</script>
+
+</body>
+</html>
